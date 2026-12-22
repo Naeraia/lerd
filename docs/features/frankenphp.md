@@ -42,7 +42,7 @@ If a site loses its `runtime: frankenphp` line in `.lerd.yaml` (a git revert, a 
 For a FrankenPHP site, lerd:
 
 1. Pulls `dunglas/frankenphp:php<version>-alpine` for the site's PHP version (defaults 8.2, 8.3, 8.4; unsupported versions fall back to 8.4).
-2. Writes a per-site quadlet `lerd-fp-<site>.container` that mounts the project at its host path and runs the framework's entrypoint.
+2. Writes a per-site quadlet `lerd-fp-<site>.container` that mounts the project at its host path and runs the framework's entrypoint under an init, so background commands started by a worker are cleaned up when they finish.
 3. Generates an nginx vhost that reverse-proxies to `lerd-fp-<site>:8000`.
 4. Starts the container, reloads nginx.
 
