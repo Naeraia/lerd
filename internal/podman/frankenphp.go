@@ -135,7 +135,10 @@ func generateFrankenPHPQuadlet(siteName, projectPath, phpVersion string, entrypo
 		}
 	}
 	fmt.Fprintf(&b, "Volume=%s:%s:rw\n", config.RunDir(), config.RunDir())
-	fmt.Fprintf(&b, "PodmanArgs=--security-opt=label=disable --workdir=%s\n", projectPath)
+	// Workers exec into this container, so the commands they leave running in the
+	// background reparent to PID 1. The app server never reaps them, and without
+	// an init they stay as zombies until the container hits its pids limit.
+	fmt.Fprintf(&b, "PodmanArgs=--init --security-opt=label=disable --workdir=%s\n", projectPath)
 	for _, k := range sortedKeys(env) {
 		// systemd Environment= splits on whitespace unless the whole
 		// KEY=value pair is quoted, so always wrap in double quotes.

@@ -140,6 +140,8 @@ func TestGenerateFrankenPHPQuadlet(t *testing.T) {
 		`Environment="FRANKENPHP_CONFIG=worker ./public/index.php"`,
 		"Exec=php artisan octane:start --server=frankenphp",
 		"Restart=always",
+		// An init as PID 1 reaps what the workers leave in the background.
+		"PodmanArgs=--init ",
 		// Debug tooling parity: the same conf.d inis and bridge dir the FPM
 		// container mounts (dump bridge, devtools, xdebug). SPX is excluded.
 		"/usr/local/etc/php/conf.d/97-lerd-dump.ini:ro",
